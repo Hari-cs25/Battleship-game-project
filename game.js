@@ -15,7 +15,7 @@ computer.PlaceShip(ship2, 5, 5);
 console.log('player1 bord: ',player1.bord)
 console.log('computer bord: ', computer.bord)
 
-function playerTurn(row, col){
+export function playerTurn(row, col){
     opponet.receiveAttack(row, col);
     if(opponet.allShipsSunk()){
         console.log('Game Over')
