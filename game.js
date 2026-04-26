@@ -7,6 +7,7 @@ export const computer = Player('computer');
 
 let currentPlayer = player1;
 let opponet = computer;
+export let gameOver = false;
 
 const ship1 = Ship(2);
 const ship2 = Ship(3);
@@ -17,10 +18,15 @@ computer.PlaceShip(Ship(2), 5, 5);
 computer.PlaceShip(Ship(3), 7, 2);
 
 export function playerTurn(row, col){
+
+    if(gameOver) return;
+
     opponet.receiveAttack(row, col);
 
     if(opponet.allShipsSunk()){
         console.log('Player wins!');
+        alert('Player Wins!')
+        gameOver = true;
         return;
     }
 
@@ -29,6 +35,8 @@ export function playerTurn(row, col){
 
     if(currentPlayer.allShipsSunk()){
         console.log('Computer wins!');
+        alert('Computer Wins!')
+        gameOver = true;
         return;
     }
 }

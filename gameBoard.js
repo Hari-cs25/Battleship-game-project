@@ -12,13 +12,21 @@ export function GameBoard(){
         }
     }
   
-function PlaceShip(ship, row, colume){
-    if(bord[row][colume] === null){
+function PlaceShip(ship, row, colume, direction){
+    for(let i = 0; i < ship.details().length; i++){
+        if(direction === 'horizontal'){
+            bord[row][colume + i] = ship;
+        }else{
+            bord[row + i][colume] = ship;
+        }
+        shipsQueue.push(ship);
+    }
+   /* if(bord[row][colume] === null){
          bord[row][colume] = ship;
          shipsQueue.push(ship)
     }
     else
-        console.log('already occupayed!');
+        console.log('already occupayed!');*/
 }
 
 function receiveAttack(row, colume){

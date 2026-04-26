@@ -1,4 +1,4 @@
-import {player1, computer, playerTurn} from "./game.js";
+import {player1, computer, playerTurn, gameOver} from "./game.js";
 
 const playerContainer = document.querySelector('#playerBoard');
 const computerContainer = document.querySelector('#computerBoard');
@@ -33,14 +33,19 @@ function renderBoard(Bord, Container, isComputer){
 
              if(value === 'miss'){
                 block.style.backgroundColor = 'lightgray'
+                block.textContent = "•"
              }else if(value && value.details().hits > 0){
-                block.style.backgroundColor = 'red'
+                block.style.border = '3px solid red'
+                block.textContent = "X"
+                block.style.color = 'red'
              }else if(value && !isComputer){
-                block.style.backgroundColor = 'blue'
+                block.style.border = '3px solid blue'
              }
 
              if(isComputer){
                 block.addEventListener('click', ()=>{
+                  if(gameOver)return;
+                  if(value === 'miss' || (value && value.details().hits > 0)) return;
                     playerTurn(row, col)
                     render()
                 })

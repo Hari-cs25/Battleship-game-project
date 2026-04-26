@@ -6,7 +6,7 @@ function Ship(length){
     }
 
     function isSunk(){
-        return hits >= length;
+        return hits > 0;
     }
 
     function details(){
