@@ -10,19 +10,44 @@ const cell = document.createElement('div')
 cell.className = 'cell'
 cell.style = 'width:4px; height:40px; border: 1px solid black;'
 
-renderBoard(player1.bord, playerContainer)
-renderBoard(computer.bord, computerContainer)
+render();
 
-function renderBoard(Bord, Container){
+function render(){
+    renderBoard(player1.bord, playerContainer, false)
+    renderBoard(computer.bord, computerContainer, true)
+}
+
+function renderBoard(Bord, Container, isComputer){
+console.log(`${(isComputer)? 'Computer`s Container: ': 'Player`s container: '}`, Container)
+ Container.innerHTML = " ";
+console.log(`after clearing the ${(isComputer)? 'Computer`s Container: ': 'Player`s container: '}`,Container)
+
     for(let row = 0; row<10; ++row){
         for(let col =0; col<10; ++col){
+
              const block = document.createElement('div')
              block.className = 'cell'
+
              block.dataset.row = row;
              block.dataset.col = col;
-             if(Bord[row][col]){
-                
+
+             const value = Bord[row][col];
+
+             if(value === 'miss'){
+                block.style.backgroundColor = 'lightgay'
+             }else if(value && value.hits > 0){
+                block.style.backgroundColor = 'red'
+             }else if(value && !isComputer){
+                block.style.backgroundColor = 'blue'
              }
+
+             if(isComputer){
+                block.addEventListener('click', ()=>{
+                    playerTurn(row, col)
+                    render()
+                })
+             }
+
              Container.appendChild(block);
         }
     }
@@ -44,15 +69,3 @@ n2.style = 'width:75px; height:15px; background-color:blue; color:white; text-al
 computerLable.appendChild(n2)
 CnameContainer.appendChild(computerLable)
 
-const coc = computerContainer.children;
-console.log('containde childrens:',coc.length)
-for(let i =0; i<coc.length; ++i){
-    let temp = coc[i];
-    temp.addEventListener('click', function(t){
-        const row = Number(t.target.dataset.row);
-        const col = Number(t.target.dataset.col);
-        
-        playerTurn(row, col);
-    })
-}
-    

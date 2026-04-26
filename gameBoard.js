@@ -22,12 +22,16 @@ function PlaceShip(ship, row, colume){
 }
 
 function receiveAttack(row, colume){
-    console.log('receiveAttack runss...')
-    if(bord[row][colume] != null){
-        console.log('not null: ', bord[row][colume])
-        ++bord[row][colume].hits
-        bord[row][colume].hit();
-    }else{
+
+    const target = bord[row][colume];
+    if(bord[row][colume] === 'miss')
+        return;
+    if(bord[row][colume] && bord[row][colume].hits > 0)
+        return;
+    if(target === null){
+        bord[row][colume] = 'miss';
+    }else if(target !== 'miss'){
+        targer.hit();
         missedQueue.push([row, colume]);
     }
 }
