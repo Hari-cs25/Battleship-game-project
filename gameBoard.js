@@ -30,23 +30,17 @@ function receiveAttack(row, colume){
         return;
     if(target === null){
         bord[row][colume] = 'miss';
+console.log(`bord[${row}][${colume}]: `, bord[row][colume])
     }else if(target !== 'miss'){
-        targer.hit();
+console.log(`target: `, target)
+        target.hit();
+console.log(`target after hit() function: `, target)
         missedQueue.push([row, colume]);
     }
 }
 
 function allShipsSunk(){
-    let re =[]
-    for(let ship of shipsQueue){
-        let r = ship.isSunk()
-        if(r)
-            re.push(r)
-        if(re.length === shipsQueue.length)
-            return true;
-        else
-            return false;
-    }
+    return shipsQueue.every(ship => ship.isSunk());
 }
 
   return {bord, PlaceShip, receiveAttack, allShipsSunk};

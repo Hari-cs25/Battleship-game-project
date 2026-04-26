@@ -1,20 +1,19 @@
-function Ship(len){
+function Ship(length){
     let hits = 0;
-    let sunk = false;
-    let length = len;
-   function hit(){
-    hits+=1;
-   }
-    const isSunk = ()=>{
-        if(hits >= length){
-            sunk = true;
-        }else
-            return false;
+
+    function hit(){
+        hits++;
     }
-    
-    const details = ()=>{
-        return{ hits, length, sunk};
+
+    function isSunk(){
+        return hits >= length;
     }
-    return{hits, sunk, hit, isSunk, details};
+
+    function details(){
+        return { hits, length, sunk: isSunk() };
+    }
+
+    return { hit, isSunk, details };
 }
-export {Ship};
+
+export { Ship };

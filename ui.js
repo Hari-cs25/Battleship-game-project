@@ -18,9 +18,7 @@ function render(){
 }
 
 function renderBoard(Bord, Container, isComputer){
-console.log(`${(isComputer)? 'Computer`s Container: ': 'Player`s container: '}`, Container)
- Container.innerHTML = " ";
-console.log(`after clearing the ${(isComputer)? 'Computer`s Container: ': 'Player`s container: '}`,Container)
+ Container.innerHTML = "";
 
     for(let row = 0; row<10; ++row){
         for(let col =0; col<10; ++col){
@@ -34,8 +32,8 @@ console.log(`after clearing the ${(isComputer)? 'Computer`s Container: ': 'Playe
              const value = Bord[row][col];
 
              if(value === 'miss'){
-                block.style.backgroundColor = 'lightgay'
-             }else if(value && value.hits > 0){
+                block.style.backgroundColor = 'lightgray'
+             }else if(value && value.details().hits > 0){
                 block.style.backgroundColor = 'red'
              }else if(value && !isComputer){
                 block.style.backgroundColor = 'blue'
