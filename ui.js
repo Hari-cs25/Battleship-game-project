@@ -4,6 +4,7 @@ const playerContainer = document.querySelector('#playerBoard');
 const computerContainer = document.querySelector('#computerBoard');
 const PnameContainer = document.querySelector('.pnameContainer');
 const CnameContainer = document.querySelector('.cnameContainer');
+const indicator = document.querySelector('.indi');
 
 
 const cell = document.createElement('div')
@@ -44,7 +45,11 @@ function renderBoard(Bord, Container, isComputer){
 
              if(isComputer){
                 block.addEventListener('click', ()=>{
-                  if(gameOver)return;
+                  if(gameOver){
+                     alert('GAME OVER!')
+                     return;
+                  }
+                  
                   if(value === 'miss' || (value && value.details().hits > 0)) return;
                     playerTurn(row, col)
                     render()
@@ -55,15 +60,25 @@ function renderBoard(Bord, Container, isComputer){
         }
     }
 }
-
+// PLAYER LABLE.
 const playerLable = document.createElement('div')
 playerLable.className = 'playerName'
 const n1 = document.createElement('div')
 n1.textContent = 'Player'
 n1.style = 'width:75px; height:15px; background-color:blue; color:white; text-align:center; padding-bottom:4px;';
 playerLable.appendChild(n1)
-PnameContainer.appendChild(playerLable)
+const replaceCon = document.createElement('div')
+replaceCon.className = 'btn-con'
+replaceCon.style = 'display:flex; flex-direction: row; justify-content:space-around;'
+replaceCon.appendChild(playerLable)
+const reBtn = document.createElement('button')
+reBtn.className = 'replace-ship-btn'
+reBtn.textContent = 'Replace Ships'
+replaceCon.appendChild(reBtn)
+PnameContainer.appendChild(replaceCon)
+//PnameContainer.appendChild(playerLable)
 
+// COMPUTER LABLE.
 const computerLable = document.createElement('div')
 computerLable.className = 'computerName'
 const n2 = document.createElement('div')
@@ -72,3 +87,9 @@ n2.style = 'width:75px; height:15px; background-color:blue; color:white; text-al
 computerLable.appendChild(n2)
 CnameContainer.appendChild(computerLable)
 
+// H1 LABLE.
+const turnIndicator = document.createElement('span')
+indicator.appendChild(turnIndicator)
+
+// BUTTON LISTENER SECTION.
+reBtn.addEventListener('click', ()=>{location.reload()})

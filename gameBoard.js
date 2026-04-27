@@ -1,9 +1,10 @@
  import { Ship } from "./ship.js";
+  export let shipsQueue = [];
  
 export function GameBoard(){
+
  let bord = [];
  let missedQueue =[];
- let shipsQueue = [];
  
     for(let i = 0; i< 10; ++i){
         bord[i] = []
@@ -13,7 +14,9 @@ export function GameBoard(){
     }
   
 function PlaceShip(ship, row, colume, direction){
-    for(let i = 0; i < ship.details().length; i++){
+
+    if(bord[row][colume] === null){
+        for(let i = 0; i < ship.details().length; i++){
         if(direction === 'horizontal'){
             bord[row][colume + i] = ship;
         }else{
@@ -21,12 +24,7 @@ function PlaceShip(ship, row, colume, direction){
         }
         shipsQueue.push(ship);
     }
-   /* if(bord[row][colume] === null){
-         bord[row][colume] = ship;
-         shipsQueue.push(ship)
-    }
-    else
-        console.log('already occupayed!');*/
+  }
 }
 
 function receiveAttack(row, colume){
@@ -38,11 +36,8 @@ function receiveAttack(row, colume){
         return;
     if(target === null){
         bord[row][colume] = 'miss';
-console.log(`bord[${row}][${colume}]: `, bord[row][colume])
     }else if(target !== 'miss'){
-console.log(`target: `, target)
         target.hit();
-console.log(`target after hit() function: `, target)
         missedQueue.push([row, colume]);
     }
 }
@@ -51,7 +46,7 @@ function allShipsSunk(){
     return shipsQueue.every(ship => ship.isSunk());
 }
 
-  return {bord, PlaceShip, receiveAttack, allShipsSunk};
+  return {bord, PlaceShip, receiveAttack, allShipsSunk, shipsQueue};
 }
 
 
